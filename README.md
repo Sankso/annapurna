@@ -1,5 +1,6 @@
-# Food Delivery Chatbot Development using Dialogflow and FastAPI
+# Annapurna Food Delivery Chatbot
 
+**Repository:** [https://github.com/Sankso/annapurna](https://github.com/Sankso/annapurna)
 
 https://github.com/user-attachments/assets/198aa89f-d1a4-4bfb-8d4c-23084ff14715
 
@@ -36,19 +37,21 @@ To start the backend server:
 2. Run the following command:
    ```bash
    uvicorn main:app --reload
-## ngrok for HTTPS Tunneling
+## LocalTunnel for Webhook Testing
 
-If you need to expose your FastAPI server to the internet for development, you can use **ngrok** for HTTPS tunneling.
+If you need to expose your FastAPI server to the internet for Dialogflow webhook integration, you can use **localtunnel** (an easier alternative to ngrok).
 
-### Steps to Set Up ngrok:
+### Steps to Set Up localtunnel:
 
-1. Download **ngrok** from the [ngrok download page](https://ngrok.com/download) and install the version suitable for your operating system.
-2. Extract the zip file and place `ngrok.exe` in a convenient folder.
-3. Open a command prompt, navigate to that folder, and run the following command to start ngrok:
+1. Make sure you have Node.js installed.
+2. Open a command prompt and run the following command to start the tunnel:
    ```bash
-   ngrok http 8000
-This will create a public URL for your local FastAPI server.
-> **Note:** ngrok sessions can timeout. If you see a "session expired" message, you will need to restart the session.
+   npx localtunnel --port 8000
+   ```
+3. This will generate a public URL (e.g. `https://lucky-star-123.loca.lt`). Paste this URL into the Dialogflow Console under **Fulfillment** -> **Webhook**.
+
+> **Note:** Localtunnel has a security confirmation screen for browsers. When you visit the URL directly in your browser, it will ask for your IP to continue. However, backend webhooks from Dialogflow are tunnelled automatically and bypass this screen.
+
 
 ## Features
 
@@ -65,7 +68,7 @@ This will create a public URL for your local FastAPI server.
 - **MySQL**: For database management.
 - **React.js**: For building interactive UI components (menu display, order tracker).
 - **Next.js**: For server-side rendering, file-based routing, and API routes.
-- **ngrok**: For exposing the local server to the internet for development and testing.
+- **localtunnel**: For exposing the local server to the internet for development and testing.
 
 ---
 
