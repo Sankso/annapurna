@@ -1,6 +1,7 @@
 
 from fastapi import FastAPI, Request
 from fastapi.responses import JSONResponse
+from fastapi.middleware.cors import CORSMiddleware
 import db_helper  # Ensure this module contains your database functions
 import logging
 import generic_helper
@@ -10,6 +11,14 @@ logging.basicConfig(level=logging.INFO)
 logger = logging.getLogger(__name__)
 
 app = FastAPI()
+
+# CORS: Allow the Next.js frontend to call the backend
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["http://localhost:3000"],
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
 
 # Sample in-progress orders (replace this with your database logic)
 inprogress_orders = {
@@ -165,3 +174,17 @@ async def track_order(parameters: dict, session_id: str):
     except Exception as e:
         logger.error(f"Unexpected error: {e}")
         return JSONResponse(content={"fulfillmentText": "An unexpected error occurred."})
+
+# --- REST endpoint for the Next.js frontend ---
+@app.get("/track/{order_id}")
+async def track_order_rest(order_id: int):
+    """Simple GET endpoint so the React frontend can track orders."""
+    order_status = db_helper.get_order_status(order_id)
+    if order_status:
+        return {"order_id": order_id, "status": order_status}
+    else:
+        return JSONResponse(
+            content={"error": f"No order found with ID {order_id}"},
+            status_code=404,
+        )
+

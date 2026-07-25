@@ -63,7 +63,22 @@ This will create a public URL for your local FastAPI server.
 - **Dialogflow**: For natural language processing and handling user intents.
 - **FastAPI**: For building a high-performance backend.
 - **MySQL**: For database management.
+- **React.js**: For building interactive UI components (menu display, order tracker).
+- **Next.js**: For server-side rendering, file-based routing, and API routes.
 - **ngrok**: For exposing the local server to the internet for development and testing.
+
+---
+
+## Running the Next.js Frontend
+
+1. Make sure the FastAPI backend is running (`uvicorn main:app --reload`).
+2. Open a new terminal, navigate to the `frontend` directory, and run:
+   ```bash
+   cd frontend
+   npm install
+   npm run dev
+   ```
+3. Open [http://localhost:3000](http://localhost:3000) in your browser.
 
 ---
 
